@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Track your Python learning progress across multiple sources with an intuitive, beautiful interface">
+    <title>Python Learning Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="logo">
+                <span class="logo-icon">🐍</span>
+                Python Learning Tracker
+            </h1>
+            <div class="header-stats">
+                <div class="stat-item">
+                    <span class="stat-value" id="totalConcepts">0</span>
+                    <span class="stat-label">Concepts</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value" id="overallProgress">0%</span>
+                    <span class="stat-label">Progress</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Left Sidebar - Concepts List -->
+            <aside class="concepts-sidebar">
+                <div class="sidebar-header">
+                    <h2>Python Concepts</h2>
+                    <button class="add-concept-btn" id="addConceptBtn" title="Add New Concept">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M10 4V16M4 10H16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </button>
+                </div>
+                
+                <div class="add-concept-form hidden" id="addConceptForm">
+                    <input type="text" id="conceptInput" placeholder="Enter concept name..." maxlength="50">
+                    <div class="form-buttons">
+                        <button class="btn-primary" id="saveConceptBtn">Add</button>
+                        <button class="btn-secondary" id="cancelConceptBtn">Cancel</button>
+                    </div>
+                </div>
+
+                <div class="concepts-list" id="conceptsList">
+                    <!-- Concepts will be dynamically added here -->
+                </div>
+            </aside>
+
+            <!-- Right Content - Source Columns -->
+            <main class="sources-grid">
+                <div class="sources-header">
+                    <div class="source-column-header editable" data-source="0">
+                        <input type="text" class="source-name-input" placeholder="Source 1" maxlength="20">
+                    </div>
+                    <div class="source-column-header editable" data-source="1">
+                        <input type="text" class="source-name-input" placeholder="Source 2" maxlength="20">
+                    </div>
+                    <div class="source-column-header editable" data-source="2">
+                        <input type="text" class="source-name-input" placeholder="Source 3" maxlength="20">
+                    </div>
+                    <div class="source-column-header editable" data-source="3">
+                        <input type="text" class="source-name-input" placeholder="Source 4" maxlength="20">
+                    </div>
+                    <div class="source-column-header editable" data-source="4">
+                        <input type="text" class="source-name-input" placeholder="Source 5" maxlength="20">
+                    </div>
+                </div>
+
+                <div class="sources-content" id="sourcesContent">
+                    <!-- Dynamic content will be added here -->
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
