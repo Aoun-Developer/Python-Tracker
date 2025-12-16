@@ -1,10 +1,120 @@
 // ========================================
+// ROADMAP DATA STRUCTURE
+// ========================================
+
+const ROADMAP_DATA = {
+    0: {
+        title: '🌱 Level 0: Programming Foundations',
+        badge: '0-5%',
+        topics: ['What is Programming', 'How Python Works', 'Installing Python & IDE', 'Python REPL', 'Writing First Program', 'Comments & Documentation', 'Variables & Memory', 'PEP 8 Style Guide']
+    },
+    1: {
+        title: '🎯 Level 1: Python Basics',
+        badge: '5-12%',
+        topics: ['Variables & Constants', 'Data Types (int, float, str, bool)', 'Type Conversion', 'Input/Output Functions', 'Basic Operators', 'String Basics', 'Print Formatting', 'Escape Characters', 'Basic Math Operations', 'Comments Best Practices'],
+        projects: ['Simple Calculator', 'Number Guessing Game', 'Temperature Converter']
+    },
+    2: {
+        title: '🔄 Level 2: Control Flow & Functions',
+        badge: '12-20%',
+        topics: ['If/Elif/Else Statements', 'Comparison Operators', 'Logical Operators (and, or, not)', 'Nested Conditionals', 'For Loops', 'While Loops', 'Break & Continue', 'Pass Statement', 'Range Function', 'Nested Loops', 'Function Basics', 'Parameters & Arguments', 'Return Statement', 'Default Arguments', 'Keyword Arguments', '*args & **kwargs'],
+        projects: ['To-Do List Application', 'Rock Paper Scissors Game', 'Password Generator']
+    },
+    3: {
+        title: '📦 Level 3: Data Structures (Lists, Tuples, Sets)',
+        badge: '20-28%',
+        topics: ['List Creation & Indexing', 'List Methods (append, extend, insert)', 'List Slicing', 'List Comprehension', 'Tuples Basics', 'Tuple Operations', 'Sets Basics', 'Set Operations', 'Set Methods', 'Frozensets']
+    },
+    4: {
+        title: '🗂️ Level 4: Dictionaries & String Manipulation',
+        badge: '28-35%',
+        topics: ['Dictionary Creation', 'Dictionary Methods', 'Dictionary Comprehension', 'Nested Dictionaries', 'String Methods', 'String Formatting (f-strings)', 'String Slicing', 'String Operations', 'Regular Expressions (Regex)', 'Pattern Matching'],
+        projects: ['Contact Book', 'Word Counter', 'Simple Encryption Tool']
+    },
+    5: {
+        title: '🎓 Level 5: File Handling & Modules',
+        badge: '35-42%',
+        topics: ['Opening & Closing Files', 'Reading Files', 'Writing Files', 'File Modes', 'With Statement', 'CSV File Handling', 'JSON File Handling', 'Import Statement', 'Creating Modules', 'Standard Library Modules', 'pip & Package Installation', 'Virtual Environments', '__name__ == "__main__"'],
+        projects: ['CSV Data Analyzer', 'Log File Parser', 'Simple Database (JSON)'],
+        milestone: true,
+        milestoneType: 'dsa',
+        milestoneTitle: '✅ You\'re Ready to Start DSA (Data Structures & Algorithms)!',
+        milestoneText: 'You now have solid Python foundations. You can start learning DSA alongside continuing this roadmap! Recommended: Spend 40% time on DSA, 60% on continuing this roadmap.'
+    },
+    6: {
+        title: '🏗️ Level 6: Object-Oriented Programming (OOP)',
+        badge: '42-50%',
+        topics: ['Classes & Objects', 'Constructors (__init__)', 'Instance Variables', 'Class Variables', 'Methods', 'self Parameter', 'Encapsulation', 'Inheritance', 'Polymorphism', 'Method Overriding', 'super() Function', 'Abstract Classes', 'Magic/Dunder Methods', '__str__ & __repr__', 'Property Decorators'],
+        projects: ['Library Management System', 'Banking System', 'Student Grade Manager']
+    },
+    7: {
+        title: '⚠️ Level 7: Error Handling & Debugging',
+        badge: '50-55%',
+        topics: ['Try/Except Blocks', 'Multiple Except Blocks', 'Else & Finally', 'Raising Exceptions', 'Custom Exceptions', 'Exception Hierarchy', 'Assertions', 'Debugging with print()', 'Python Debugger (pdb)', 'Logging Module']
+    },
+    8: {
+        title: '🔧 Level 8: Advanced Python Concepts',
+        badge: '55-62%',
+        topics: ['Lambda Functions', 'Map, Filter, Reduce', 'Decorators', 'Generators', 'Yield Statement', 'Iterators', '__iter__ & __next__', 'Context Managers', 'Closures', 'Recursion', 'Memoization', 'Type Hints', 'Collections Module (Counter, defaultdict)', 'itertools Module', 'functools Module']
+    },
+    9: {
+        title: '📊 Level 9: NumPy Fundamentals',
+        badge: '62-68%',
+        topics: ['NumPy Installation', 'NumPy Arrays', 'Array Creation Methods', 'Array Indexing & Slicing', 'Array Shape & Reshape', 'Array Operations', 'Broadcasting', 'Mathematical Functions', 'Statistical Functions', 'Linear Algebra', 'Random Number Generation', 'Array Manipulation', 'Boolean Indexing'],
+        projects: ['Matrix Calculator', 'Statistical Analysis Tool', 'Image Processing Basics']
+    },
+    10: {
+        title: '📈 Level 10: Pandas for Data Analysis',
+        badge: '68-75%',
+        topics: ['Pandas Installation', 'Series & DataFrame', 'Reading Data (CSV, Excel)', 'DataFrame Basics', 'Selecting Data (loc, iloc)', 'Filtering Data', 'Sorting Data', 'GroupBy Operations', 'Merging & Joining', 'Handling Missing Data', 'Data Cleaning', 'Data Transformation', 'Apply Functions', 'Pivot Tables', 'Time Series Data'],
+        projects: ['Sales Data Analyzer', 'COVID-19 Data Dashboard', 'Stock Price Analyzer'],
+        milestone: true,
+        milestoneType: 'ml',
+        milestoneTitle: '✅ You\'re Ready to Start Machine Learning!',
+        milestoneText: 'You now have all the Python fundamentals needed for ML! Start learning ML concepts alongside completing this roadmap. Recommended Split: 50% ML Learning, 30% Python Practice, 20% DSA'
+    },
+    11: {
+        title: '📉 Level 11: Data Visualization (Matplotlib & Seaborn)',
+        badge: '75-82%',
+        topics: ['Matplotlib Basics', 'Line Plots', 'Scatter Plots', 'Bar Charts', 'Histograms', 'Pie Charts', 'Subplots', 'Customizing Plots', 'Seaborn Installation', 'Seaborn Basics', 'Distribution Plots', 'Categorical Plots', 'Heatmaps', 'Pair Plots', 'Styling & Themes'],
+        projects: ['Interactive Data Dashboard', 'Weather Data Visualizer', 'Financial Charts Tool']
+    },
+    12: {
+        title: '🌐 Level 12: Web Scraping & APIs',
+        badge: '82-88%',
+        topics: ['HTTP Basics', 'Requests Library', 'GET & POST Requests', 'API Authentication', 'JSON Handling', 'BeautifulSoup Basics', 'HTML Parsing', 'CSS Selectors', 'Selenium Basics', 'Web Automation', 'Handling Dynamic Content', 'Rate Limiting & Ethics'],
+        projects: ['Web Scraper for Job Listings', 'News Aggregator', 'Price Tracker Bot']
+    },
+    13: {
+        title: '🗄️ Level 13: Database & SQL Integration',
+        badge: '88-93%',
+        topics: ['SQL Basics', 'SQLite in Python', 'Creating Tables', 'INSERT, SELECT, UPDATE, DELETE', 'WHERE Clauses', 'JOINs', 'SQLAlchemy Basics', 'ORM Concepts', 'Database Connection', 'Transactions', 'Database Migration'],
+        projects: ['Inventory Management System', 'User Authentication System', 'E-commerce Backend']
+    },
+    14: {
+        title: '🧪 Level 14: Testing & Best Practices',
+        badge: '93-97%',
+        topics: ['Unit Testing Basics', 'unittest Module', 'pytest Basics', 'Test Cases', 'Assertions', 'Test Coverage', 'Mocking', 'Code Documentation', 'Docstrings', 'Type Checking', 'Code Profiling', 'Performance Optimization', 'Memory Management', 'PEP Standards']
+    },
+    15: {
+        title: '🚀 Level 15: ML-Ready Advanced Topics',
+        badge: '97-100%',
+        topics: ['Multiprocessing', 'Multithreading', 'Asyncio Basics', 'Async/Await', 'Concurrent Futures', 'Performance Tuning', 'Memory Profiling', 'Cython Basics', 'C Extensions', 'Packaging Projects', 'PyPI Publishing', 'Virtual Environment Management', 'Git Version Control', 'Project Structure', 'ML Pipeline Basics'],
+        projects: ['Custom ML Pipeline', 'Data Processing Framework', 'ML Model Deployment System', 'Real-time Prediction API'],
+        milestone: true,
+        milestoneType: 'complete',
+        milestoneTitle: 'You\'re Now a Python Expert Ready for Advanced AI/ML!',
+        milestoneText: 'You have mastered all Python fundamentals needed for AI and Machine Learning! Next Steps: Deep Learning, Neural Networks, NLP, Computer Vision, MLOps'
+    }
+};
+
+// ========================================
 // STATE MANAGEMENT
 // ========================================
 
 let concepts = [];
-let sourceNames = ['Source 1', 'Source 2', 'Source 3', 'Source 4', 'Source 5'];
-let checkboxStates = {}; // { conceptId: [bool, bool, bool, bool, bool] }
+let sourceNames = ['YT - Techgun', 'YT - CWH', 'w3schools', 'DSA - FreeCodeCamp', 'DSA - w3resource', 'Gemini GEM'];
+let checkboxStates = {}; // { conceptId: [bool, bool, bool, bool, bool, bool] }
 
 // ========================================
 // INITIALIZATION
@@ -16,6 +126,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initializeConcepts();
     renderConcepts();
     updateStats();
+    updateMilestones();
     attachEventListeners();
 });
 
@@ -40,30 +151,44 @@ function loadFromStorage() {
         sourceNames = data.sourceNames || sourceNames;
         checkboxStates = data.checkboxStates || {};
     } else {
-        // Initialize with sample data if first time
-        initializeDefaultConcepts();
+        // Initialize with roadmap data if first time
+        initializeRoadmapConcepts();
     }
 }
 
-function initializeDefaultConcepts() {
-    concepts = [
-        { id: generateId(), name: 'Variables & Data Types' },
-        { id: generateId(), name: 'Control Flow (if/else)' },
-        { id: generateId(), name: 'Loops (for/while)' },
-        { id: generateId(), name: 'Functions' },
-        { id: generateId(), name: 'Lists & Tuples' },
-        { id: generateId(), name: 'Dictionaries' },
-        { id: generateId(), name: 'Classes & Objects' },
-        { id: generateId(), name: 'File I/O' },
-        { id: generateId(), name: 'Exception Handling' },
-        { id: generateId(), name: 'Modules & Packages' }
-    ];
-    
-    // Initialize checkbox states
-    concepts.forEach(concept => {
-        checkboxStates[concept.id] = [false, false, false, false, false];
+function initializeRoadmapConcepts() {
+    concepts = [];
+
+    // Create concepts from roadmap structure
+    Object.keys(ROADMAP_DATA).forEach(levelKey => {
+        const level = ROADMAP_DATA[levelKey];
+        const levelId = generateId();
+
+        // Add level header as a concept
+        concepts.push({
+            id: levelId,
+            name: level.title,
+            isLevel: true,
+            levelKey: levelKey,
+            expanded: false
+        });
+
+        // Initialize checkbox states for the level
+        checkboxStates[levelId] = [false, false, false, false, false, false];
+
+        // Add each topic as a concept
+        level.topics.forEach(topic => {
+            const topicId = generateId();
+            concepts.push({
+                id: topicId,
+                name: topic,
+                isLevel: false,
+                parentLevel: levelKey
+            });
+            // checkboxStates[topicId] = [false, false, false, false, false, false];
+        });
     });
-    
+
     saveToStorage();
 }
 
@@ -92,7 +217,7 @@ function initializeSourceNames() {
 
 function initializeConcepts() {
     const conceptsList = document.getElementById('conceptsList');
-    
+
     // Show empty state if no concepts
     if (concepts.length === 0) {
         showEmptyState();
@@ -113,184 +238,130 @@ function showEmptyState() {
 function renderConcepts() {
     const conceptsList = document.getElementById('conceptsList');
     const sourcesContent = document.getElementById('sourcesContent');
-    
+
     if (concepts.length === 0) {
         showEmptyState();
         sourcesContent.innerHTML = '';
         return;
     }
-    
-    // Render concepts in sidebar
-    conceptsList.innerHTML = concepts.map((concept, index) => {
-        const progress = calculateProgress(concept.id);
-        return `
-            <div class="concept-item" draggable="true" data-id="${concept.id}" data-index="${index}">
-                <div class="concept-header">
-                    <span class="concept-name">${escapeHtml(concept.name)}</span>
-                    <button class="delete-btn" onclick="deleteConcept('${concept.id}')" title="Delete concept">
-                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                            <path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                        </svg>
-                    </button>
-                </div>
-                <div class="concept-progress">
-                    <div class="concept-progress-bar" style="width: ${progress}%"></div>
-                </div>
-            </div>
-        `;
-    }).join('');
-    
-    // Render source checkboxes
-    sourcesContent.innerHTML = concepts.map(concept => {
-        const states = checkboxStates[concept.id] || [false, false, false, false, false];
-        return `
-            <div class="source-row" data-concept-id="${concept.id}">
-                ${states.map((checked, sourceIndex) => `
-                    <div class="source-checkbox-wrapper">
-                        <label class="custom-checkbox">
-                            <input type="checkbox" 
-                                   ${checked ? 'checked' : ''} 
-                                   onchange="toggleCheckbox('${concept.id}', ${sourceIndex})">
-                            <span class="checkmark"></span>
-                        </label>
+
+    // Render hierarchical concepts in sidebar
+    let sidebarHTML = '';
+    let sourcesHTML = '';
+    let currentLevel = null;
+
+    concepts.forEach((concept, index) => {
+        if (concept.isLevel) {
+            // Close previous level topics if any
+            if (currentLevel !== null) {
+                sidebarHTML += `</div></div>`;
+            }
+
+            // Render level header
+            const isExpanded = concept.expanded || false;
+            sidebarHTML += `
+                <div class="level-item" data-level="${concept.levelKey}">
+                    <div class="level-header ${isExpanded ? 'active' : ''}" onclick="toggleLevel('${concept.levelKey}')">
+                        <span class="level-title">${escapeHtml(concept.name)}</span>
+                        <span class="level-toggle">▼</span>
                     </div>
-                `).join('')}
-            </div>
-        `;
-    }).join('');
-    
-    // Attach drag and drop listeners
-    attachDragListeners();
+                    <div class="level-topics ${isExpanded ? 'active' : ''}" id="level-topics-${concept.levelKey}">
+            `;
+            currentLevel = concept.levelKey;
+
+            // Render source checkboxes for this level
+            const states = checkboxStates[concept.id] || [false, false, false, false, false, false];
+            sourcesHTML += `
+                <div class="source-row" data-concept-id="${concept.id}">
+                    ${states.map((checked, sourceIndex) => `
+                        <div class="source-checkbox-wrapper">
+                            <label class="custom-checkbox">
+                                <input type="checkbox" 
+                                       ${checked ? 'checked' : ''} 
+                                       onchange="toggleCheckbox('${concept.id}', ${sourceIndex})">
+                                <span class="checkmark"></span>
+                            </label>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        } else {
+            // Render topic item in sidebar (no checkboxes, just text)
+            sidebarHTML += `
+                <div class="topic-item" data-id="${concept.id}">
+                    <span>${escapeHtml(concept.name)}</span>
+                </div>
+            `;
+        }
+    });
+
+    // Close last level topics
+    if (currentLevel !== null) {
+        sidebarHTML += `<div></div> `;
+    }
+
+    conceptsList.innerHTML = sidebarHTML;
+    sourcesContent.innerHTML = sourcesHTML;
+}
+
+function toggleLevel(levelKey) {
+    // Find the level concept and toggle its expanded state
+    const levelConcept = concepts.find(c => c.isLevel && c.levelKey === levelKey);
+    if (levelConcept) {
+        levelConcept.expanded = !levelConcept.expanded;
+        saveToStorage();
+    }
+
+    // Toggle UI
+    const levelTopics = document.getElementById(`level-topics-${levelKey}`);
+    const levelHeader = document.querySelector(`[data-level="${levelKey}"] .level-header`);
+
+    if (levelTopics && levelHeader) {
+        levelTopics.classList.toggle('active');
+        levelHeader.classList.toggle('active');
+    }
 }
 
 function addConcept(name) {
     if (!name.trim()) return;
-    
+
     const newConcept = {
         id: generateId(),
-        name: name.trim()
+        name: name.trim(),
+        isLevel: false
     };
-    
+
     concepts.push(newConcept);
-    checkboxStates[newConcept.id] = [false, false, false, false, false];
-    
+    checkboxStates[newConcept.id] = [false, false, false, false, false, false];
+
     saveToStorage();
     renderConcepts();
     updateStats();
+    updateMilestones();
 }
 
 function deleteConcept(id) {
     if (!confirm('Are you sure you want to delete this concept?')) return;
-    
+
     concepts = concepts.filter(c => c.id !== id);
     delete checkboxStates[id];
-    
+
     saveToStorage();
     renderConcepts();
     updateStats();
+    updateMilestones();
 }
 
 function toggleCheckbox(conceptId, sourceIndex) {
     if (!checkboxStates[conceptId]) {
-        checkboxStates[conceptId] = [false, false, false, false, false];
+        checkboxStates[conceptId] = [false, false, false, false, false, false];
     }
-    
+
     checkboxStates[conceptId][sourceIndex] = !checkboxStates[conceptId][sourceIndex];
-    
+
     saveToStorage();
-    updateConceptProgress(conceptId);
     updateStats();
-}
-
-function calculateProgress(conceptId) {
-    const states = checkboxStates[conceptId] || [false, false, false, false, false];
-    const completed = states.filter(s => s).length;
-    return (completed / 5) * 100;
-}
-
-function updateConceptProgress(conceptId) {
-    const conceptItem = document.querySelector(`[data-id="${conceptId}"]`);
-    if (conceptItem) {
-        const progressBar = conceptItem.querySelector('.concept-progress-bar');
-        const progress = calculateProgress(conceptId);
-        progressBar.style.width = `${progress}%`;
-    }
-}
-
-// ========================================
-// DRAG AND DROP
-// ========================================
-
-let draggedElement = null;
-let draggedIndex = null;
-
-function attachDragListeners() {
-    const conceptItems = document.querySelectorAll('.concept-item');
-    
-    conceptItems.forEach(item => {
-        item.addEventListener('dragstart', handleDragStart);
-        item.addEventListener('dragover', handleDragOver);
-        item.addEventListener('drop', handleDrop);
-        item.addEventListener('dragenter', handleDragEnter);
-        item.addEventListener('dragleave', handleDragLeave);
-        item.addEventListener('dragend', handleDragEnd);
-    });
-}
-
-function handleDragStart(e) {
-    draggedElement = this;
-    draggedIndex = parseInt(this.dataset.index);
-    this.classList.add('dragging');
-    e.dataTransfer.effectAllowed = 'move';
-    e.dataTransfer.setData('text/html', this.innerHTML);
-}
-
-function handleDragOver(e) {
-    if (e.preventDefault) {
-        e.preventDefault();
-    }
-    e.dataTransfer.dropEffect = 'move';
-    return false;
-}
-
-function handleDragEnter(e) {
-    if (this !== draggedElement) {
-        this.classList.add('drag-over');
-    }
-}
-
-function handleDragLeave(e) {
-    this.classList.remove('drag-over');
-}
-
-function handleDrop(e) {
-    if (e.stopPropagation) {
-        e.stopPropagation();
-    }
-    
-    this.classList.remove('drag-over');
-    
-    if (draggedElement !== this) {
-        const targetIndex = parseInt(this.dataset.index);
-        
-        // Reorder concepts array
-        const [removed] = concepts.splice(draggedIndex, 1);
-        concepts.splice(targetIndex, 0, removed);
-        
-        saveToStorage();
-        renderConcepts();
-    }
-    
-    return false;
-}
-
-function handleDragEnd(e) {
-    this.classList.remove('dragging');
-    
-    // Remove drag-over class from all items
-    document.querySelectorAll('.concept-item').forEach(item => {
-        item.classList.remove('drag-over');
-    });
+    updateMilestones();
 }
 
 // ========================================
@@ -298,27 +369,87 @@ function handleDragEnd(e) {
 // ========================================
 
 function updateStats() {
-    const totalConceptsEl = document.getElementById('totalConcepts');
+    const totalTopicsEl = document.getElementById('totalTopics');
+    const completedTopicsEl = document.getElementById('completedTopics');
     const overallProgressEl = document.getElementById('overallProgress');
-    
-    totalConceptsEl.textContent = concepts.length;
-    
-    if (concepts.length === 0) {
-        overallProgressEl.textContent = '0%';
-        return;
-    }
-    
-    let totalChecks = 0;
-    let completedChecks = 0;
-    
-    concepts.forEach(concept => {
-        const states = checkboxStates[concept.id] || [false, false, false, false, false];
-        totalChecks += 5;
-        completedChecks += states.filter(s => s).length;
+    const progressFillEl = document.getElementById('progressFill');
+
+    // Count only levels (level headers, not individual topics)
+    const topics = concepts.filter(c => c.isLevel);
+    const totalTopics = topics.length;
+
+    // Count completed topics (topics where at least one source is checked)
+    let completedTopics = 0;
+    topics.forEach(topic => {
+        const states = checkboxStates[topic.id] || [false, false, false, false, false, false];
+        if (states.some(s => s)) {
+            completedTopics++;
+        }
     });
-    
-    const progress = totalChecks > 0 ? Math.round((completedChecks / totalChecks) * 100) : 0;
-    overallProgressEl.textContent = `${progress}%`;
+
+    const progress = totalTopics > 0 ? Math.round((completedTopics / totalTopics) * 100) : 0;
+
+    totalTopicsEl.textContent = totalTopics;
+    completedTopicsEl.textContent = completedTopics;
+    overallProgressEl.textContent = `${progress}% `;
+    progressFillEl.style.width = `${progress}% `;
+    progressFillEl.textContent = `${progress}% `;
+}
+
+// ========================================
+// MILESTONES
+// ========================================
+
+function updateMilestones() {
+    const topics = concepts.filter(c => c.isLevel);
+    const totalTopics = topics.length;
+
+    let completedTopics = 0;
+    topics.forEach(topic => {
+        const states = checkboxStates[topic.id] || [false, false, false, false, false, false];
+        if (states.some(s => s)) {
+            completedTopics++;
+        }
+    });
+
+    const progress = totalTopics > 0 ? Math.round((completedTopics / totalTopics) * 100) : 0;
+
+    const dsaMilestone = document.getElementById('milestone-dsa');
+    const mlMilestone = document.getElementById('milestone-ml');
+    const expertMilestone = document.getElementById('milestone-expert');
+
+    // DSA Ready (35%)
+    if (progress >= 35) {
+        dsaMilestone.classList.remove('locked');
+        dsaMilestone.classList.add('unlocked-dsa');
+        dsaMilestone.innerHTML = `
+                < div class="milestone-icon" >🎉</div >
+            <h3>DSA Ready!</h3>
+            <p>Unlocked! Start Data Structures & Algorithms now!</p>
+            `;
+    }
+
+    // ML Ready (65%)
+    if (progress >= 65) {
+        mlMilestone.classList.remove('locked');
+        mlMilestone.classList.add('unlocked-ml');
+        mlMilestone.innerHTML = `
+                < div class="milestone-icon" >🚀</div >
+            <h3>ML Ready!</h3>
+            <p>Unlocked! Start Machine Learning now!</p>
+            `;
+    }
+
+    // AI/ML Expert (100%)
+    if (progress >= 100) {
+        expertMilestone.classList.remove('locked');
+        expertMilestone.classList.add('unlocked-expert');
+        expertMilestone.innerHTML = `
+                < div class="milestone-icon" >🏆</div >
+            <h3>AI/ML Expert!</h3>
+            <p>Congratulations! You're ready for advanced AI!</p>
+            `;
+    }
 }
 
 // ========================================
@@ -331,17 +462,17 @@ function attachEventListeners() {
     const conceptInput = document.getElementById('conceptInput');
     const saveConceptBtn = document.getElementById('saveConceptBtn');
     const cancelConceptBtn = document.getElementById('cancelConceptBtn');
-    
+
     addConceptBtn.addEventListener('click', () => {
         addConceptForm.classList.remove('hidden');
         conceptInput.focus();
     });
-    
+
     cancelConceptBtn.addEventListener('click', () => {
         addConceptForm.classList.add('hidden');
         conceptInput.value = '';
     });
-    
+
     saveConceptBtn.addEventListener('click', () => {
         const name = conceptInput.value;
         if (name.trim()) {
@@ -350,7 +481,7 @@ function attachEventListeners() {
             addConceptForm.classList.add('hidden');
         }
     });
-    
+
     conceptInput.addEventListener('keypress', (e) => {
         if (e.key === 'Enter') {
             saveConceptBtn.click();

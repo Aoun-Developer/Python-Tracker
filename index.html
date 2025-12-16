@@ -1,15 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Track your Python learning progress across multiple sources with an intuitive, beautiful interface">
+    <meta name="description"
+        content="Track your Python learning progress across multiple sources with an intuitive, beautiful interface">
     <title>Python Learning Tracker</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
     <div class="container">
         <!-- Header -->
@@ -20,15 +25,50 @@
             </h1>
             <div class="header-stats">
                 <div class="stat-item">
-                    <span class="stat-value" id="totalConcepts">0</span>
-                    <span class="stat-label">Concepts</span>
+                    <span class="stat-value" id="totalTopics">0</span>
+                    <span class="stat-label">Topics to Master</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value" id="completedTopics">0</span>
+                    <span class="stat-label">Topics Completed</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value">16</span>
+                    <span class="stat-label">Learning Phases</span>
                 </div>
                 <div class="stat-item">
                     <span class="stat-value" id="overallProgress">0%</span>
-                    <span class="stat-label">Progress</span>
+                    <span class="stat-label">Overall Progress</span>
                 </div>
             </div>
         </header>
+
+        <!-- Progress Bar -->
+        <div class="progress-bar-section">
+            <h3>Your Learning Progress</h3>
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill">0%</div>
+            </div>
+        </div>
+
+        <!-- Milestone Cards -->
+        <div class="milestones">
+            <div class="milestone-card locked" id="milestone-dsa">
+                <div class="milestone-icon">🔒</div>
+                <h3>DSA Ready!</h3>
+                <p>Complete 35% to unlock Data Structures & Algorithms track</p>
+            </div>
+            <div class="milestone-card locked" id="milestone-ml">
+                <div class="milestone-icon">🔒</div>
+                <h3>ML Ready!</h3>
+                <p>Complete 65% to start Machine Learning alongside Python</p>
+            </div>
+            <div class="milestone-card locked" id="milestone-expert">
+                <div class="milestone-icon">🔒</div>
+                <h3>AI/ML Expert!</h3>
+                <p>Complete 100% - You're ready for advanced AI projects!</p>
+            </div>
+        </div>
 
         <!-- Main Content -->
         <div class="main-content">
@@ -38,11 +78,11 @@
                     <h2>Python Concepts</h2>
                     <button class="add-concept-btn" id="addConceptBtn" title="Add New Concept">
                         <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                            <path d="M10 4V16M4 10H16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M10 4V16M4 10H16" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
                         </svg>
                     </button>
                 </div>
-                
+
                 <div class="add-concept-form hidden" id="addConceptForm">
                     <input type="text" id="conceptInput" placeholder="Enter concept name..." maxlength="50">
                     <div class="form-buttons">
@@ -74,6 +114,9 @@
                     <div class="source-column-header editable" data-source="4">
                         <input type="text" class="source-name-input" placeholder="Source 5" maxlength="20">
                     </div>
+                    <div class="source-column-header editable" data-source="5">
+                        <input type="text" class="source-name-input" placeholder="Source 6" maxlength="20">
+                    </div>
                 </div>
 
                 <div class="sources-content" id="sourcesContent">
@@ -85,4 +128,5 @@
 
     <script src="script.js"></script>
 </body>
+
 </html>
